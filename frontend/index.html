@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Acesso seguro ao Gemini via autenticação Google. Realize suas conversas com o assistente de IA do Google.">
+    <title>Gemini Chat - Acesso Seguro</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%231a73e8' width='100' height='100'/><text x='50' y='70' font-size='70' font-weight='bold' text-anchor='middle' fill='white'>G</text></svg>">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- LOGIN PAGE -->
+        <div id="login-page" class="login-container">
+            <div class="login-box">
+                <div class="login-logo">G</div>
+                <h1>Gemini Chat</h1>
+                <p>Acesso seguro ao Gemini via Google OAuth</p>
+                
+                <button id="login-btn" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.75rem;">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor" style="width: 20px; height: 20px;">
+                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                    </svg>
+                    Conectar com Google
+                </button>
+
+                <div class="features-list">
+                    <div class="feature-item">
+                        <svg class="feature-icon" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                        </svg>
+                        Autenticação segura com Google OAuth
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                        </svg>
+                        Acesso ao Gemini Pro em tempo real
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                        </svg>
+                        Interface profissional e responsiva
+                    </div>
+                    <div class="feature-item">
+                        <svg class="feature-icon" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                        </svg>
+                        Histórico de conversas
+                    </div>
+                </div>
+
+                <p class="login-box-footer">Seus dados são protegidos e nunca são compartilhados</p>
+            </div>
+        </div>
+
+        <!-- LOADING PAGE -->
+        <div id="loading-page" class="login-container hidden">
+            <div style="text-align: center;">
+                <div class="spinner" style="margin: 0 auto 1rem; width: 40px; height: 40px;"></div>
+                <p style="color: var(--gray-500);">Carregando...</p>
+            </div>
+        </div>
+
+        <!-- CHAT PAGE -->
+        <div id="chat-page" class="chat-container hidden">
+            <!-- HEADER -->
+            <div class="header">
+                <div class="header-logo">
+                    <div class="logo-icon">G</div>
+                    <div class="logo-text">
+                        <h1>Gemini Chat</h1>
+                        <p>Powered by Google Generative AI</p>
+                    </div>
+                </div>
+                <div class="header-user">
+                    <div class="user-info">
+                        <p id="user-name">User</p>
+                        <p id="user-email">email@example.com</p>
+                    </div>
+                    <img id="user-avatar" src="" alt="User Avatar" class="user-avatar">
+                    <button id="logout-btn" class="btn btn-secondary">Sair</button>
+                </div>
+            </div>
+
+            <!-- MESSAGES AREA -->
+            <div class="chat-messages">
+                <div id="messages-container">
+                    <div class="chat-empty">
+                        <div class="chat-empty-icon">G</div>
+                        <h2 id="welcome-name">Bem-vindo!</h2>
+                        <p>Comece uma conversa com o Gemini. Faça perguntas, peça ajuda, ou explore novos tópicos.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INPUT AREA -->
+            <div class="chat-input-area">
+                <div class="chat-input-wrapper">
+                    <textarea 
+                        id="message-input" 
+                        class="input-field" 
+                        placeholder="Digite sua mensagem... (Shift+Enter para nova linha)"
+                        rows="1"
+                    ></textarea>
+                    <button id="send-btn" class="btn btn-primary">Enviar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
